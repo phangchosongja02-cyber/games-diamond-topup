@@ -10,6 +10,16 @@ The current build provides a premium NOVA TOPUP landing page, a guided Player ID
 
 This project intentionally does **not** process payments, call suppliers, store customer data, or collect account credentials. A real deployment needs a server-side integration layer for authorized supplier catalog data, player validation, price calculation, payment/webhook verification, idempotent fulfillment, and order records. Never expose supplier or payment credentials to the frontend.
 
+## Production architecture
+
+```text
+Web storefront → Backend API → Payment provider
+                         ↘ Authorized game/provider API
+                         ↘ Database and order history
+```
+
+The supplier catalog is authoritative. Product eligibility, customer pricing, payment verification, fulfillment, and order status must be resolved server-side.
+
 ## Local development
 
 Install dependencies and start the development server with:
@@ -27,4 +37,4 @@ pnpm check
 
 ## Product direction
 
-The implemented visual direction is documented in [`ideas.md`](ideas.md). It uses the **Signal Core** system: graphite operating surfaces, Plasma Cerulean accents, Neo-Swiss hierarchy, and a purchase flow built around trust, clarity, and speed.
+The implemented visual direction is documented in [`ideas.md`](ideas.md). It uses the **Signal Core** system: graphite operating surfaces, Plasma Cerulean accents, Neo-Swiss hierarchy, and a purchase flow built around trust, clarity, and speed. The broader implementation roadmap is available in [`docs/roadmap.md`](docs/roadmap.md).
