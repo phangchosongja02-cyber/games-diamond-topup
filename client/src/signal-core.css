@@ -1,0 +1,123 @@
+/* Signal Core refinement: site-wide operational waypoints, faceted catalog routes, and an ownable NOVA lockup. */
+.brand-type small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 7px;
+  letter-spacing: .13em;
+}
+
+.brand-type small i {
+  width: 9px;
+  height: 1px;
+  background: #29b6ff;
+}
+
+.footer-brand > span {
+  display: grid;
+  gap: 4px;
+}
+
+.footer-brand b {
+  font-size: 13px;
+  letter-spacing: -.05em;
+}
+
+.footer-brand small {
+  display: flex;
+  align-items: center;
+  color: #29b6ff;
+  font: 700 7px "IBM Plex Mono", monospace;
+  letter-spacing: .12em;
+}
+
+.games-hero,
+.tracking-layout,
+.help-hero {
+  position: relative;
+}
+
+.page-signal-rail {
+  position: absolute;
+  top: 100px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #50647a;
+  font: 700 8px "IBM Plex Mono", monospace;
+}
+
+.page-signal-rail span:first-child {
+  color: #66ccff;
+}
+
+.page-signal-rail i {
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(#3b5570, transparent);
+}
+
+.tracking-rail {
+  top: 70px;
+  right: calc(100% + 25px);
+}
+
+.help-rail {
+  top: 80px;
+}
+
+.game-card {
+  min-height: 322px;
+}
+
+.game-symbol {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  margin: 24px 0 17px;
+  overflow: hidden;
+  border: 1px solid rgba(99, 205, 255, .4);
+  background: linear-gradient(145deg, #14354f, #0c1d2d);
+  color: #7bd4ff;
+}
+
+.game-symbol span {
+  position: relative;
+  z-index: 1;
+  font-size: 17px;
+}
+
+.game-symbol i {
+  position: absolute;
+  width: 75px;
+  height: 1px;
+  background: rgba(91, 208, 255, .45);
+  transform: rotate(-35deg);
+}
+
+.game-route-meta {
+  display: grid;
+  gap: 3px;
+  margin: 14px 0;
+  padding-top: 11px;
+  border-top: 1px solid rgba(197, 225, 255, .1);
+  color: #697c91;
+  font: 600 8px/1.35 "IBM Plex Mono", monospace;
+  letter-spacing: .035em;
+}
+
+.game-card.live .game-route-meta {
+  color: #8fcae6;
+}
+
+@media (max-width: 950px) {
+  .page-signal-rail,
+  .tracking-rail {
+    top: 28px;
+    right: 0;
+  }
+}

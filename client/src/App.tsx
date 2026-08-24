@@ -1,37 +1,35 @@
+/** Signal Core: routes keep the premium gaming-fintech experience coherent and escape routes visible. */
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
+import "./signal-core.css";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import Games from "./pages/Games";
+import Help from "./pages/Help";
 import Home from "./pages/Home";
-
+import NotFound from "./pages/NotFound";
+import TrackOrder from "./pages/TrackOrder";
+import { Route, Switch } from "wouter";
 
 function Router() {
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
+      <Route path="/" component={Home} />
+      <Route path="/games" component={Games} />
+      <Route path="/track-order" component={TrackOrder} />
+      <Route path="/help" component={Help} />
+      <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
   );
 }
 
-// NOTE: About Theme
-// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
-//   to keep consistent foreground/background color across components
-// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
-
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme="light"
-        // switchable
-      >
+      <ThemeProvider defaultTheme="dark">
         <TooltipProvider>
-          <Toaster />
+          <Toaster theme="dark" position="top-right" richColors />
           <Router />
         </TooltipProvider>
       </ThemeProvider>

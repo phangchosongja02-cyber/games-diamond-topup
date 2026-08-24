@@ -1,35 +1,30 @@
-# Games Diamond Top-Up
+# NOVA TOPUP — MLBB Diamond Storefront
 
-A starter repository for building a secure, transparent platform that lets players purchase in-game diamonds or credits from authorized game publishers and payment providers.
+This repository contains a polished **frontend prototype** for a verification-first Mobile Legends: Bang Bang diamond top-up experience intended for Indian customers. The implementation prioritizes visual trust signals, explicit account review, responsive product selection, order-tracking UX, and clear privacy microcopy.
 
-## Project goals
+## Included experience
 
-- Present supported games and available diamond packages clearly.
-- Validate player identifiers before an order is submitted.
-- Keep payment processing isolated behind a server-side provider integration.
-- Track order status and provide reliable customer receipts.
-- Protect user data, secrets, and webhook endpoints.
+The current build provides a premium NOVA TOPUP landing page, a guided Player ID and Zone ID input flow, a simulated account-validation state, catalog preview tabs for diamonds and passes, product selection, a Player ID tutorial modal, game catalog filtering, an order-tracking preview, and a help center. All displayed pricing and validation outcomes are explicitly labelled as previews.
 
-## Planned architecture
+## Safety boundary
 
-```text
-Web storefront → Backend API → Payment provider
-                         ↘ Authorized game/provider API
-                         ↘ Database and order history
+This project intentionally does **not** process payments, call suppliers, store customer data, or collect account credentials. A real deployment needs a server-side integration layer for authorized supplier catalog data, player validation, price calculation, payment/webhook verification, idempotent fulfillment, and order records. Never expose supplier or payment credentials to the frontend.
+
+## Local development
+
+Install dependencies and start the development server with:
+
+```bash
+pnpm install
+pnpm dev
 ```
 
-## Suggested next steps
+Run the type check before merging changes:
 
-1. Choose the initial game and confirm its official top-up/API terms.
-2. Select a payment provider and define the webhook verification flow.
-3. Add the application framework, database schema, and environment configuration.
-4. Implement package browsing, player-ID validation, checkout, and order tracking.
-5. Add automated tests, rate limiting, audit logging, and deployment documentation.
+```bash
+pnpm check
+```
 
-## Security principles
+## Product direction
 
-Never commit API keys, payment credentials, or personal data. Use environment variables or a managed secret store, verify all payment webhooks cryptographically, and integrate only with authorized game services. This project is a starting point and is not affiliated with any game publisher unless explicitly stated.
-
-## License
-
-Add a license after deciding how the project will be distributed.
+The implemented visual direction is documented in [`ideas.md`](ideas.md). It uses the **Signal Core** system: graphite operating surfaces, Plasma Cerulean accents, Neo-Swiss hierarchy, and a purchase flow built around trust, clarity, and speed.
