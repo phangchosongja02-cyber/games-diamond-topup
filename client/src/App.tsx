@@ -3,11 +3,16 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import ErrorBoundary from "./components/ErrorBoundary";
 import "./signal-core.css";
+import "./universe.css";
+import "./worldline-extension.css";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Games from "./pages/Games";
+import GameDetail from "./pages/GameDetail";
 import Help from "./pages/Help";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
+import Offers from "./pages/Offers";
+import Store from "./pages/Store";
 import TrackOrder from "./pages/TrackOrder";
 import { Route, Switch } from "wouter";
 
@@ -16,6 +21,9 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/games" component={Games} />
+      <Route path="/games/:slug" component={GameDetail} />
+      <Route path="/store" component={Store} />
+      <Route path="/offers" component={Offers} />
       <Route path="/track-order" component={TrackOrder} />
       <Route path="/help" component={Help} />
       <Route path="/404" component={NotFound} />

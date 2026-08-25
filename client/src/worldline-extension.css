@@ -1,0 +1,24 @@
+/* NOVA Worldline review pass: one public lockup, Plasma Cerulean platform signal, and a visible operational spine. */
+.platform-main { position: relative; }
+.worldline-rail { position: absolute; z-index: 4; top: 106px; bottom: 105px; left: max(10px, calc((100vw - 1280px) / 2 + 8px)); display: flex; flex-direction: column; align-items: center; gap: 8px; width: 20px; pointer-events: none; }
+.worldline-rail::before { content: ""; position: absolute; top: 17px; bottom: 17px; width: 1px; background: linear-gradient(#29b6ff, rgba(41, 182, 255, .12) 35%, rgba(41, 182, 255, .12) 75%, #29b6ff); }
+.worldline-rail span { position: relative; z-index: 1; padding: 3px 0; background: #07090d; color: #5faedd; font: 700 7px "IBM Plex Mono", monospace; letter-spacing: .06em; writing-mode: vertical-rl; transform: rotate(180deg); }
+.worldline-rail i { flex: 1; min-height: 70px; }
+
+.universe-actions button { background: #29b6ff; }
+.universe-actions button:hover { background: #6ccfff; }
+.universe-assurance svg { color: #29b6ff; }
+.universe-dots button::after { background: #29b6ff; }
+
+.store-product-trace, .inventory-trace { display: grid; gap: 3px; margin: 13px 0 10px; padding-top: 9px; border-top: 1px solid rgba(203, 226, 255, .1); color: #71869d; font: 600 7px/1.35 "IBM Plex Mono", monospace; letter-spacing: .045em; }
+.offer-status-trace { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; margin: 18px 0 0; border-top: 1px solid rgba(203, 226, 255, .13); }
+.offer-status-trace div { padding: 12px 10px; border-right: 1px solid rgba(203, 226, 255, .13); border-bottom: 1px solid rgba(203, 226, 255, .13); }
+.offer-status-trace div:first-child { border-left: 1px solid rgba(203, 226, 255, .13); }
+.offer-status-trace dt { color: #66cfff; font: 700 7px "IBM Plex Mono", monospace; letter-spacing: .1em; }
+.offer-status-trace dd { margin: 7px 0 0; color: #b1c3d5; font: 700 8px "IBM Plex Mono", monospace; }
+.mega-more-list > a { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 11px 0; border-bottom: 1px solid rgba(202, 226, 255, .09); color: #c8d4df; font-size: 11px; }
+.mega-more-list > a:hover { color: #70d1ff; }
+.mega-more-list > a small { color: #68788c; font: 700 8px "IBM Plex Mono", monospace; }
+
+@media (max-width: 950px) { .worldline-rail { display: none; } }
+@media (max-width: 620px) { .offer-status-trace { grid-template-columns: 1fr; } .offer-status-trace div { border-left: 1px solid rgba(203, 226, 255, .13); } }

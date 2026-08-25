@@ -92,3 +92,9 @@ The logo is a solid, four-facet star-diamond built from angled planes, paired wi
 - The cobalt signal rail and numbered waypoints are the visual spine of every primary route, including catalog, tracking, and help.
 - Catalog surfaces show abstract faceted glyphs, route IDs, and readiness gates rather than generic single-letter tiles.
 - Major brand copy remains protective and procedural: it should clarify verification, delivery confidence, or credential safety rather than imitate generic retail language.
+
+## Platform Expansion — NOVA Worldline
+
+The platform now evolves from an MLBB-first purchase console into **NOVA Worldline**, a cinematic game-discovery environment. NOVA remains the quiet platform layer, while every game page gains its own accent, environmental artwork, player-field model, region rules, product categories, and provider-readiness state. The homepage must lead with game worlds and editorial atmosphere; checkout capability belongs inside an individual game’s route. Where rights-cleared official assets are unavailable, use abstract, non-infringing environments and clean typographic identification rather than fabricated publisher logos or characters.
+
+The public lockup is **NOVA / WORLDLINE**. Plasma Cerulean remains the platform signal for global navigation, trusted actions, verification, and the operational rail. Individual game colors may tint a game world and its route status, but never replace the NOVA system color. Every catalog surface carries a traceable operational cue such as an object ID, route identifier, readiness gate, or provider state.

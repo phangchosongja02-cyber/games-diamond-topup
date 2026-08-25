@@ -1,40 +1,19 @@
 /** Signal Core: global navigation is a clear, high-contrast operational rail—not decorative chrome. */
-import {
-  CircleHelp,
-  Gamepad2,
-  House,
-  Menu,
-  PackageSearch,
-  Search,
-  ShoppingBag,
-  UserRound,
-} from "lucide-react";
-import { type ReactNode } from "react";
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
+import { CircleHelp, Gamepad2, House, Menu, PackageSearch, Search, ShoppingBag, UserRound } from "lucide-react";
+import { type ReactNode, useState } from "react";
 import { toast } from "sonner";
 import { Link, useLocation } from "wouter";
+import { GAME_REGISTRY } from "@/lib/gameRegistry";
+import { NovaCommandPalette } from "./NovaCommandPalette";
 
 type StorefrontLayoutProps = {
   children: ReactNode;
 };
 
-const navItems = [
-  { href: "/games", label: "Games" },
-  { href: "/#topup", label: "Diamonds" },
-  { href: "/#topup", label: "Passes" },
-  { href: "/help", label: "Help" },
-];
-
 export function StorefrontLayout({ children }: StorefrontLayoutProps) {
-  const [location, setLocation] = useLocation();
-
-  const scrollToTopup = () => {
-    if (location !== "/") {
-      setLocation("/");
-      window.setTimeout(() => document.getElementById("topup")?.scrollIntoView({ behavior: "smooth" }), 80);
-      return;
-    }
-    document.getElementById("topup")?.scrollIntoView({ behavior: "smooth" });
-  };
+  const [location] = useLocation();
+  const [searchOpen, setSearchOpen] = useState(false);
 
   const showFutureFeature = (feature: string) => {
     toast(`${feature} is ready for the connected account service.`, {
@@ -43,100 +22,24 @@ export function StorefrontLayout({ children }: StorefrontLayoutProps) {
   };
 
   return (
-    <div className="app-shell">
-      <header className="site-header">
-        <div className="header-inner">
-          <Link href="/" className="brand" aria-label="NOVA TOPUP home">
-            <img className="brand-mark" src="/manus-storage/nova-topup-mark_f8b1353b.png" alt="" />
-            <span className="brand-type">
-              <strong>NOVA</strong>
-              <small><i /> TOPUP · SECURE CREDIT</small>
-            </span>
-          </Link>
-
-          <nav className="desktop-nav" aria-label="Primary navigation">
-            {navItems.map((item) =>
-              item.href.startsWith("/#") ? (
-                <button key={item.label} className="nav-link" onClick={scrollToTopup}>
-                  {item.label}
-                </button>
-              ) : (
-                <Link key={item.label} href={item.href} className={`nav-link ${location === item.href ? "is-active" : ""}`}>
-                  {item.label}
-                </Link>
-              ),
-            )}
+    <div className="app-shell nova-platform-shell">
+      <header className="platform-header">
+        <div className="platform-header-inner">
+          <Link href="/" className="platform-brand" aria-label="NOVA Worldline home"><img src="/manus-storage/nova-topup-mark_f8b1353b.png" alt="" /><span><b>NOVA</b><small>WORLDLINE · GAME PLATFORM</small></span></Link>
+          <nav className="platform-nav" aria-label="Primary navigation">
+            <NavigationMenu viewport={false} className="nova-menu"><NavigationMenuList><NavigationMenuItem><NavigationMenuTrigger className="nova-games-trigger">Games</NavigationMenuTrigger><NavigationMenuContent className="nova-mega-menu"><div className="mega-menu-shell"><div className="mega-featured"><span className="mega-menu-label">FEATURED WORLDS</span><div className="mega-game-grid">{GAME_REGISTRY.slice(0, 4).map((game) => <Link href={`/games/${game.slug}`} className="mega-game-tile" style={{ "--game-hero": game.hero ? `url(${game.hero})` : "none" } as React.CSSProperties} key={game.slug}><span>{game.name}</span><small>{game.genre} · {game.currency}</small></Link>)}</div></div><div className="mega-more"><span className="mega-menu-label">MORE GAMES</span><div className="mega-more-list">{GAME_REGISTRY.slice(4).map((game) => <Link href={`/games/${game.slug}`} key={game.slug}><span>{game.name}</span><small>{game.active ? "ACTIVE" : "PREVIEW"}</small></Link>)}<Link href="/games"><span>View all games</span><small>DIRECTORY</small></Link></div></div></div></NavigationMenuContent></NavigationMenuItem></NavigationMenuList></NavigationMenu>
+            <Link href="/store" className={location === "/store" ? "active" : ""}>Store</Link><Link href="/offers" className={location === "/offers" ? "active" : ""}>Offers</Link><button onClick={() => showFutureFeature("Order history")}>Orders</button><Link href="/track-order" className={location === "/track-order" ? "active" : ""}>Track order</Link><Link href="/help" className={location === "/help" ? "active" : ""}>Help</Link>
           </nav>
-
-          <div className="header-actions">
-            <Link href="/track-order" className="track-link">
-              <PackageSearch size={16} /> Track order
-            </Link>
-            <button className="header-icon" aria-label="Search games" onClick={() => showFutureFeature("Search")}>
-              <Search size={19} />
-            </button>
-            <button className="header-icon desktop-only" aria-label="Open account" onClick={() => showFutureFeature("Account") }>
-              <UserRound size={19} />
-            </button>
-            <button className="header-icon" aria-label="Open cart" onClick={() => showFutureFeature("Cart") }>
-              <ShoppingBag size={19} />
-            </button>
-            <button className="header-icon menu-only" aria-label="Open menu" onClick={() => showFutureFeature("Menu") }>
-              <Menu size={20} />
-            </button>
-            <button className="topup-nav-cta" onClick={scrollToTopup}>
-              Top up now
-            </button>
-          </div>
+          <div className="platform-header-actions"><button className="platform-search" onClick={() => setSearchOpen(true)}><Search size={15} /><span>Search</span><kbd>⌘ K</kbd></button><button className="platform-icon" aria-label="Open cart" onClick={() => showFutureFeature("Cart")}><ShoppingBag size={18} /></button><button className="platform-account" onClick={() => showFutureFeature("Account")}><UserRound size={16} /> Account</button><button className="platform-mobile-menu" onClick={() => setSearchOpen(true)} aria-label="Open NOVA search"><Menu size={18} /></button></div>
         </div>
       </header>
 
-      <main>{children}</main>
+      <main className="platform-main"><div className="worldline-rail" aria-hidden="true"><span>DISCOVER</span><i /><span>VERIFY</span><i /><span>TRACK</span></div>{children}</main>
 
-      <footer className="site-footer">
-        <div className="footer-top">
-          <div>
-            <div className="footer-brand">
-              <img src="/manus-storage/nova-topup-mark_f8b1353b.png" alt="" />
-              <span><b>NOVA</b><small>TOPUP · SECURE CREDIT</small></span>
-            </div>
-            <p>Clear game credit purchases with verification-first checkout and order tracking.</p>
-          </div>
-          <div className="footer-links">
-            <div>
-              <span>Store</span>
-              <Link href="/games">Games</Link>
-              <button onClick={scrollToTopup}>MLBB diamonds</button>
-              <button onClick={scrollToTopup}>Passes</button>
-            </div>
-            <div>
-              <span>Orders</span>
-              <Link href="/track-order">Track order</Link>
-              <button onClick={() => showFutureFeature("Order history")}>My orders</button>
-              <Link href="/help">Order help</Link>
-            </div>
-            <div>
-              <span>Support</span>
-              <Link href="/help">Help center</Link>
-              <Link href="/help">FAQ</Link>
-              <button onClick={() => showFutureFeature("Support contact")}>Contact</button>
-            </div>
-          </div>
-        </div>
-        <div className="footer-bottom">
-          <span>© 2026 NOVA TOPUP</span>
-          <span>Digital game top-up service · Not affiliated with Moonton.</span>
-          <span className="secure-footer">NO PASSWORDS · NO OTPs</span>
-        </div>
-      </footer>
+      <footer className="platform-footer"><div className="platform-footer-main"><div><div className="platform-footer-brand"><img src="/manus-storage/nova-topup-mark_f8b1353b.png" alt="" /><span><b>NOVA</b><small>WORLDLINE · GAME PLATFORM</small></span></div><p>Gaming commerce, built around game-specific discovery, careful account confirmation, and transparent order tracking.</p></div><div className="platform-footer-links"><div><h3>GAMES</h3><Link href="/games">Directory</Link><Link href="/games/mobile-legends">Mobile Legends</Link><Link href="/games/valorant">VALORANT</Link></div><div><h3>STORE</h3><Link href="/store">All products</Link><Link href="/offers">Offers</Link><Link href="/track-order">Track order</Link></div><div><h3>SUPPORT</h3><Link href="/help">Help center</Link><button onClick={() => showFutureFeature("Contact support")}>Contact</button><button onClick={() => showFutureFeature("Policy pages")}>Policies</button></div></div></div><div className="platform-footer-bottom"><span>© 2026 NOVA WORLDLINE</span><span>Not affiliated with game publishers unless officially authorized.</span><span>NO PASSWORDS · NO OTPs</span></div></footer>
 
-      <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
-        <Link href="/" className={location === "/" ? "active" : ""}><House size={18} /><span>Home</span></Link>
-        <Link href="/games" className={location === "/games" ? "active" : ""}><Gamepad2 size={18} /><span>Games</span></Link>
-        <Link href="/track-order" className={location === "/track-order" ? "active" : ""}><PackageSearch size={18} /><span>Orders</span></Link>
-        <Link href="/help" className={location === "/help" ? "active" : ""}><CircleHelp size={18} /><span>Help</span></Link>
-        <button onClick={() => showFutureFeature("Account")}><UserRound size={18} /><span>Account</span></button>
-      </nav>
+      <nav className="mobile-bottom-nav" aria-label="Mobile navigation"><Link href="/" className={location === "/" ? "active" : ""}><House size={18} /><span>Home</span></Link><Link href="/games" className={location === "/games" ? "active" : ""}><Gamepad2 size={18} /><span>Games</span></Link><Link href="/store" className={location === "/store" ? "active" : ""}><ShoppingBag size={18} /><span>Store</span></Link><Link href="/track-order" className={location === "/track-order" ? "active" : ""}><PackageSearch size={18} /><span>Orders</span></Link><button onClick={() => showFutureFeature("Account")}><UserRound size={18} /><span>Account</span></button></nav>
+      <NovaCommandPalette open={searchOpen} onOpenChange={setSearchOpen} />
     </div>
   );
 }
